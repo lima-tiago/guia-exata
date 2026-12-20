@@ -9,7 +9,6 @@ import { trackEvent } from "@/infrastructure/analytics/trackEvent";
 interface DocumentViewerProps {
   alerts: string[];
   onExtracted: (payload: OcrExtractedPayload, provider: string) => void;
-  onLoadExample: () => void;
 }
 
 async function compressImageToBase64(dataUrl: string, maxDim = 2048): Promise<string> {
@@ -36,7 +35,6 @@ async function compressImageToBase64(dataUrl: string, maxDim = 2048): Promise<st
 export function DocumentViewer({
   alerts,
   onExtracted,
-  onLoadExample,
 }: DocumentViewerProps) {
   const [imageUrl, setImageUrl] = useState("");
   const [fileName, setFileName] = useState("");
@@ -86,11 +84,7 @@ export function DocumentViewer({
         return;
       }
       onExtracted(json.data, json.provider || "unknown");
-      setStatusMsg(
-        json.provider === "demo"
-          ? "Dados carregados em modo demonstração (defina GEMINI_API_KEY para OCR real)."
-          : "Leitura concluída! Revise os campos antes de gerar o XML."
-      );
+      setStatusMsg("Leitura concluída! Revise os campos antes de gerar o XML.");
       trackEvent("ocr_completed", { provider: json.provider || "unknown" });
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Erro na leitura OCR.");
@@ -175,9 +169,6 @@ export function DocumentViewer({
               <p style={{ margin: 0, fontSize: "0.9rem" }}>
                 Arraste a foto da guia Saúde CAIXA aqui ou clique em <strong>Enviar foto</strong>.
               </p>
-              <Button variant="secondary" size="sm" onClick={onLoadExample}>
-                Carregar ficha de exemplo
-              </Button>
             </div>
           )}
         </div>

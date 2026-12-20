@@ -1,4 +1,3 @@
-import { EXAMPLE_SAUDE_CAIXA_GUIDE } from "@/domain/entities/DentalGuide";
 import type { IOcrProvider, OcrExtractedPayload } from "@/domain/services/IOcrProvider";
 
 const OCR_PROMPT = `Você é um especialista em faturamento odontológico Saúde CAIXA e padrão TISS ANS 4.x.
@@ -59,19 +58,5 @@ export class GeminiOcrService implements IOcrProvider {
       throw new Error("Resposta vazia da API Gemini.");
     }
     return JSON.parse(rawJson) as OcrExtractedPayload;
-  }
-}
-
-export class DemoOcrProvider implements IOcrProvider {
-  readonly providerName = "demo";
-
-  async extract(): Promise<OcrExtractedPayload> {
-    return {
-      ...EXAMPLE_SAUDE_CAIXA_GUIDE,
-      alertas: [
-        "Modo demonstração ativo (defina GEMINI_API_KEY no servidor para leitura real por IA).",
-        ...EXAMPLE_SAUDE_CAIXA_GUIDE.alertas,
-      ],
-    };
   }
 }

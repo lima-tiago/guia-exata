@@ -6,7 +6,7 @@ import {
   type ValidationIssue,
 } from "@/domain/entities/DentalGuide";
 import type { IGuideRepository } from "@/domain/repositories/IGuideRepository";
-import { DemoOcrProvider, GeminiOcrService } from "@/domain/services/GeminiOcrService";
+import { GeminiOcrService } from "@/domain/services/GeminiOcrService";
 import type { IOcrProvider, OcrExtractedPayload } from "@/domain/services/IOcrProvider";
 import { TissXmlService } from "@/domain/services/TissXmlService";
 
@@ -83,14 +83,16 @@ export class GuideController {
     imageBase64: string,
     mimeType: string
   ): Promise<{ provider: string; data: OcrExtractedPayload }> {
-    const provider =
-      this.ocrProvider ??
-      (process.env.GEMINI_API_KEY
-        ? new GeminiOcrService(
-            process.env.GEMINI_API_KEY,
-            process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"
-          )
-        : new DemoOcrProvider());
+    let provider = this.ocrProvider;
+    if (!provider) {
+      if (!process.env.GEMINI_API_KEY) {
+        throw new Error("GEMINI_API_KEY não configurada no servidor para leitura OCR.");
+      }
+      provider = new GeminiOcrService(
+        process.env.GEMINI_API_KEY,
+        process.env.GEMINI_MODEL || "gemini-3.5-flash-lite"
+      );
+    }
 
     const data = await provider.extract(imageBase64, mimeType || "image/jpeg");
     return { provider: provider.providerName, data };

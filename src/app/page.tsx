@@ -72,7 +72,7 @@ export default function HomePage() {
                 style={{ inlineSize: "6px", blockSize: "6px", borderRadius: "50%", background: "#2dd4bf" }}
                 aria-hidden="true"
               />
-              ACESSO ANTECIPADO · V0.7
+              ACESSO ANTECIPADO · V0.8.1
             </span>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>

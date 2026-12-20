@@ -6,11 +6,6 @@ import { D1GuideRepository } from "@/infrastructure/database/d1/D1GuideRepositor
 import { D1LeadRepository } from "@/infrastructure/database/d1/D1LeadRepository";
 import { D1UserRepository } from "@/infrastructure/database/d1/D1UserRepository";
 import {
-  MemoryGuideRepository,
-  MemoryLeadRepository,
-  MemoryUserRepository,
-} from "@/infrastructure/database/memory/MemoryRepositories";
-import {
   getPostgresConnectionString,
   getPostgresExecutor,
 } from "@/infrastructure/database/postgres/PostgresClient";
@@ -19,7 +14,7 @@ import { PostgresLeadRepository } from "@/infrastructure/database/postgres/Postg
 import { PostgresUserRepository } from "@/infrastructure/database/postgres/PostgresUserRepository";
 
 export interface DatabaseRepositories {
-  driver: "d1" | "postgres" | "memory";
+  driver: "d1" | "postgres";
   leads: ILeadRepository;
   users: IUserRepository;
   guides: IGuideRepository;
@@ -29,20 +24,10 @@ export interface DatabaseRepositories {
  * Dependency Inversion factory:
  * - DB_PROVIDER=postgres: uses PostgreSQL repositories via pg Pool (Vercel / Neon / Hyperdrive)
  * - Default on Cloudflare Workers: Cloudflare D1 when DB binding is available
- * - Auto-fallback on Vercel / Node.js when DATABASE_URL/POSTGRES_URL is set (unless DB_PROVIDER=memory)
- * - Local fallback: in-memory repositories seeded with demo data
+ * - Fallback when DATABASE_URL/POSTGRES_URL is set on Node.js / Vercel
  */
 export async function getRepositories(): Promise<DatabaseRepositories> {
   const provider = (process.env.DB_PROVIDER ?? "d1").toLowerCase();
-
-  if (provider === "memory") {
-    return {
-      driver: "memory",
-      leads: new MemoryLeadRepository(),
-      users: new MemoryUserRepository(),
-      guides: new MemoryGuideRepository(),
-    };
-  }
 
   if (provider === "postgres") {
     const pg = getPostgresExecutor();
@@ -74,10 +59,7 @@ export async function getRepositories(): Promise<DatabaseRepositories> {
     };
   }
 
-  return {
-    driver: "memory",
-    leads: new MemoryLeadRepository(),
-    users: new MemoryUserRepository(),
-    guides: new MemoryGuideRepository(),
-  };
+  throw new Error(
+    "Nenhum banco de dados configurado. Defina DB_PROVIDER=postgres com DATABASE_URL/POSTGRES_URL ou configure o binding Cloudflare D1."
+  );
 }

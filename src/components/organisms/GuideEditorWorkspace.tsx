@@ -12,7 +12,6 @@ import { XmlPreviewModal } from "@/components/organisms/XmlPreviewModal";
 import {
   createEmptyProcedure,
   DM_TABELA,
-  EXAMPLE_SAUDE_CAIXA_GUIDE,
   TUSS_DESC_MAP,
   TUSS_ODONTO,
   UF_IBGE,
@@ -119,12 +118,6 @@ export function GuideEditorWorkspace({ initialGuide }: GuideEditorWorkspaceProps
       alertas: Array.isArray(payload.alertas) ? payload.alertas : [],
     }));
     setIssues([]);
-  }
-
-  function handleLoadExample() {
-    applyExtracted(EXAMPLE_SAUDE_CAIXA_GUIDE);
-    setToast("Ficha de exemplo Saúde CAIXA carregada.");
-    setTimeout(() => setToast(""), 2500);
   }
 
   async function handleSaveDraft() {
@@ -246,7 +239,6 @@ export function GuideEditorWorkspace({ initialGuide }: GuideEditorWorkspaceProps
         <DocumentViewer
           alerts={guide.alertas}
           onExtracted={(data) => applyExtracted(data)}
-          onLoadExample={handleLoadExample}
         />
 
         {/* Right: Editable TISS Form */}

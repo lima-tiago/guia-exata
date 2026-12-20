@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Regras do Projeto — Guia Exata
+
+- **Sincronização de versão no deploy (`RN-013`):** sempre que realizar um deploy, sincronizar `package.json`, `package-lock.json` (raiz e `packages[""]`) e a versão exibida na Home (`src/app/page.tsx`) com a versão mais recente registrada em `/Users/tiago-lima/Documents/Obsidian Vault/Guia Exata/03 - Log de Alterações.md`.

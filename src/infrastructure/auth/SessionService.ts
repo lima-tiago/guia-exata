@@ -52,15 +52,6 @@ function timingSafeEqual(a: Uint8Array, b: Uint8Array): boolean {
 }
 
 export async function verifyPassword(password: string, storedHash: string): Promise<boolean> {
-  if (storedHash.startsWith("plain-demo:")) {
-    if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEMO_LOGIN !== "true") {
-      return false;
-    }
-    const expected = storedHash.slice("plain-demo:".length);
-    const enc = new TextEncoder();
-    return timingSafeEqual(enc.encode(password), enc.encode(expected));
-  }
-
   // Format: pbkdf2$<iterations>$<saltB64Url>$<hashB64Url>
   const parts = storedHash.split("$");
   if (parts.length !== 4 || parts[0] !== "pbkdf2") return false;

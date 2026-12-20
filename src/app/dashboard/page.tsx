@@ -46,13 +46,23 @@ export default async function DashboardPage() {
           <div>
             <h1
               className="font-display"
-              style={{ margin: 0, fontSize: "1.75rem", fontWeight: 600, letterSpacing: "-0.02em" }}
+              style={{
+                margin: 0,
+                fontSize: "1.75rem",
+                fontWeight: 600,
+                letterSpacing: "-0.02em",
+              }}
             >
               Painel de Faturamento
             </h1>
-            <p style={{ margin: "0.25rem 0 0", fontSize: "0.875rem", color: "var(--color-text-secondary)" }}>
-              Saúde CAIXA (ANS 312924) · Padrão TISS 4.02.00 · Banco:{" "}
-              <span className="mono">{repos.driver}</span>
+            <p
+              style={{
+                margin: "0.25rem 0 0",
+                fontSize: "0.875rem",
+                color: "var(--color-text-secondary)",
+              }}
+            >
+              Saúde CAIXA (ANS 312924) · Padrão TISS 4.02.00
             </p>
           </div>
           <Link href="/importar" className="ge-btn ge-btn-primary">
