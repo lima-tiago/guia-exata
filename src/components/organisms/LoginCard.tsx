@@ -109,7 +109,6 @@ export function LoginCard() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         placeholder="••••••••••••"
-        helper="Ambiente local demo: dentista@clinicaexemplo.com.br / GuiaExata2026!"
       />
 
       <label
