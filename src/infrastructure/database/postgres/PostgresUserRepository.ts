@@ -15,7 +15,7 @@ interface PgUserRow {
   clinic_cro: string;
   clinic_cnes: string;
   role: "dentist" | "admin";
-  created_at: string;
+  created_at: Date | string;
 }
 
 function mapPgUser(row: PgUserRow): User {
@@ -32,7 +32,10 @@ function mapPgUser(row: PgUserRow): User {
     clinicCro: row.clinic_cro,
     clinicCnes: row.clinic_cnes,
     role: row.role,
-    createdAt: String(row.created_at),
+    createdAt:
+      row.created_at instanceof Date
+        ? row.created_at.toISOString()
+        : String(row.created_at),
   };
 }
 

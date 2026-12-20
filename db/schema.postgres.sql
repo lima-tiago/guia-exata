@@ -1,4 +1,4 @@
--- Guia Exata — Schema PostgreSQL (Futuro / Cloudflare Hyperdrive)
+-- Guia Exata — Schema PostgreSQL (Vercel / Neon / Cloudflare Hyperdrive)
 -- Equivalente direto de db/migrations/0001_initial.sql
 
 CREATE TABLE IF NOT EXISTS users (
@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   password_hash TEXT NOT NULL,
   name TEXT NOT NULL,
   cro TEXT NOT NULL,
-  uf_ibge VARCHAR(2) NOT NULL DEFAULT '22',
+  uf_ibge VARCHAR(2) NOT NULL DEFAULT '35',
   cbos VARCHAR(6) NOT NULL DEFAULT '223208',
   clinic_name TEXT NOT NULL,
   clinic_code TEXT NOT NULL,

@@ -10,7 +10,10 @@ import {
   MemoryLeadRepository,
   MemoryUserRepository,
 } from "@/infrastructure/database/memory/MemoryRepositories";
-import { UnconfiguredPostgresExecutor } from "@/infrastructure/database/postgres/PostgresClient";
+import {
+  getPostgresConnectionString,
+  getPostgresExecutor,
+} from "@/infrastructure/database/postgres/PostgresClient";
 import { PostgresGuideRepository } from "@/infrastructure/database/postgres/PostgresGuideRepository";
 import { PostgresLeadRepository } from "@/infrastructure/database/postgres/PostgresLeadRepository";
 import { PostgresUserRepository } from "@/infrastructure/database/postgres/PostgresUserRepository";
@@ -24,15 +27,25 @@ export interface DatabaseRepositories {
 
 /**
  * Dependency Inversion factory:
- * - Default: Cloudflare D1 when DB binding is available
- * - DB_PROVIDER=postgres: switches cleanly to PostgreSQL repositories
- * - Local fallback: in-memory repositories seeded with beta data when running `next dev` without D1
+ * - DB_PROVIDER=postgres: uses PostgreSQL repositories via pg Pool (Vercel / Neon / Hyperdrive)
+ * - Default on Cloudflare Workers: Cloudflare D1 when DB binding is available
+ * - Auto-fallback on Vercel / Node.js when DATABASE_URL/POSTGRES_URL is set (unless DB_PROVIDER=memory)
+ * - Local fallback: in-memory repositories seeded with demo data
  */
 export async function getRepositories(): Promise<DatabaseRepositories> {
   const provider = (process.env.DB_PROVIDER ?? "d1").toLowerCase();
 
+  if (provider === "memory") {
+    return {
+      driver: "memory",
+      leads: new MemoryLeadRepository(),
+      users: new MemoryUserRepository(),
+      guides: new MemoryGuideRepository(),
+    };
+  }
+
   if (provider === "postgres") {
-    const pg = new UnconfiguredPostgresExecutor();
+    const pg = getPostgresExecutor();
     return {
       driver: "postgres",
       leads: new PostgresLeadRepository(pg),
@@ -48,6 +61,16 @@ export async function getRepositories(): Promise<DatabaseRepositories> {
       leads: new D1LeadRepository(d1),
       users: new D1UserRepository(d1),
       guides: new D1GuideRepository(d1),
+    };
+  }
+
+  if (getPostgresConnectionString()) {
+    const pg = getPostgresExecutor();
+    return {
+      driver: "postgres",
+      leads: new PostgresLeadRepository(pg),
+      users: new PostgresUserRepository(pg),
+      guides: new PostgresGuideRepository(pg),
     };
   }
 

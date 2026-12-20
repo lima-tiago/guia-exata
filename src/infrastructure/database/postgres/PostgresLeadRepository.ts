@@ -14,7 +14,7 @@ interface PgLeadRow {
   score: number;
   priority: Lead["priority"];
   reasons_json: string[] | string;
-  created_at: string;
+  created_at: Date | string;
 }
 
 export class PostgresLeadRepository implements ILeadRepository {
@@ -62,7 +62,10 @@ export class PostgresLeadRepository implements ILeadRepository {
       reasons: Array.isArray(row.reasons_json)
         ? row.reasons_json
         : JSON.parse(row.reasons_json || "[]"),
-      createdAt: String(row.created_at),
+      createdAt:
+        row.created_at instanceof Date
+          ? row.created_at.toISOString()
+          : String(row.created_at),
     }));
   }
 }
